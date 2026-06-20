@@ -1,0 +1,48 @@
+{
+  "name": "iris",
+  "version": "1.0.0",
+  "description": "Iris — content update Slack bot for Headout",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "mock-downstream": "tsx scripts/mock-downstream.ts",
+    "demo": "concurrently -n iris,mock -c blue,green \"pnpm dev\" \"pnpm mock-downstream\"",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src scripts tests --ext .ts --max-warnings 0"
+  },
+  "dependencies": {
+    "@slack/bolt": "^3.18.0",
+    "@slack/web-api": "^7.3.0",
+    "axios": "^1.7.0",
+    "dotenv": "^16.4.0",
+    "express": "^4.19.0",
+    "openai": "^4.52.0",
+    "pino": "^9.3.0",
+    "pino-pretty": "^11.2.0",
+    "ulid": "^2.3.0",
+    "zod": "^3.23.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.0",
+    "@types/node": "^20.14.0",
+    "@types/supertest": "^6.0.0",
+    "concurrently": "^8.2.0",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "nock": "^13.5.0",
+    "supertest": "^7.0.0",
+    "tsx": "^4.15.0",
+    "typescript": "^5.5.0",
+    "vitest": "^1.6.0"
+  }
+}

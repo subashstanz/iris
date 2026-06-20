@@ -1,0 +1,33 @@
+display_information:
+  name: Iris
+  description: Content update bot — mention Iris to create, update, or delete content entities.
+  background_color: "#2c2d72"
+
+features:
+  bot_user:
+    display_name: Iris
+    always_online: false
+  app_home:
+    home_tab_enabled: false
+    messages_tab_enabled: false
+
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read
+      - chat:write
+      - chat:write.public
+      - usergroups:read
+      - users:read
+
+settings:
+  event_subscriptions:
+    # Replace with your ngrok URL before installing
+    request_url: https://ea52-125-20-120-158.ngrok-free.app/slack/events
+    bot_events:
+      - app_mention
+  interactivity:
+    is_enabled: false
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
